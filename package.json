@@ -48,7 +48,7 @@
     "test-witness": "tape test/witness.js"
   },
   "devDependencies": {
-    "nyc": "^15.0.0",
+    "nyc": "^18.0.0",
     "standard": "17.1.2",
     "tape": "^4.5.1"
   },
