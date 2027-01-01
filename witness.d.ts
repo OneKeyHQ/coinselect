@@ -1,71 +1,73 @@
-export type IPaymentType = 'p2pkh' | 'p2sh' | 'p2tr' | 'p2wpkh' | 'p2wsh';
-export interface IUtxo {
-    vout: number;
-    txid: string;
-    amount: string;
-    coinbase: boolean;
-    own: boolean;
-    confirmations: number;
-    required?: boolean;
-}
+declare function coinSelect(params: coinSelect.ICoinSelectParams): coinSelect.ICoinSelectResult;
 
-export interface IOutputPayment {
-    type: 'payment';
-    address: string;
-    amount: string;
-}
+declare namespace coinSelect {
+    type IPaymentType = 'p2pkh' | 'p2sh' | 'p2tr' | 'p2wpkh' | 'p2wsh';
+    interface IUtxo {
+        vout: number;
+        txid: string;
+        amount: string;
+        coinbase: boolean;
+        own: boolean;
+        confirmations: number;
+        required?: boolean;
+    }
 
-export interface IOutputSendMax {
-    type: 'send-max'; // only one in TX request
-    address: string;
-    amount?: typeof undefined;
-}
+    interface IOutputPayment {
+        type: 'payment';
+        address: string;
+        amount: string;
+    }
 
-export interface IOutputOpreturn {
-    type: 'opreturn';
-    dataHex: string;
-    amount?: typeof undefined;
-    address?: typeof undefined;
-}
-export interface IOutputChange {
-    type: 'change';
-    amount: string;
-}
+    interface IOutputSendMax {
+        type: 'send-max'; // only one in TX request
+        address: string;
+        amount?: typeof undefined;
+    }
 
-export type IFinalOutput =
-    | ComposeOutputPayment
-    | ComposeOutputSendMax
-    | ComposeOutputOpreturn;
+    interface IOutputOpreturn {
+        type: 'opreturn';
+        dataHex: string;
+        amount?: typeof undefined;
+        address?: typeof undefined;
+    }
+    interface IOutputChange {
+        type: 'change';
+        amount: string;
+    }
 
-export interface IChangeAddress {
-    address: string;
-    path: string;
+    type IFinalOutput =
+        | IOutputPayment
+        | IOutputSendMax
+        | IOutputOpreturn;
+
+    interface IChangeAddress {
+        address: string;
+        path: string;
+    }
+
+    interface ICoinSelectParams {
+        utxos: IUtxo[];
+        outputs: IFinalOutput[];
+        feeRate: string | number;
+        changeAddress: IChangeAddress;
+        network: any;
+        txType: IPaymentType
+        baseFee?: number;
+        dustThreshold?: number;
+        sortingStrategy?: 'bip69' | 'none' | 'random';
+    }
+
+    interface ICoinSelectResult {
+        type: 'final';
+        max?: string;
+        totalSpent: string;
+        fee: string;
+        feePerByte: string;
+        bytes: number;
+        inputs: IUtxo[];
+        outputs: (IFinalOutput | IOutputChange)[];
+        outputsPermutation: number[];
+    }
 }
-
-export interface ICoinSelectParams {
-    utxos: IUtxo[];
-    outputs: IFinalOutput[];
-    feeRate: string | number;
-    changeAddress: IChangeAddress;
-    network: any;
-    txType: IPaymentType
-    baseFee?: number;
-    dustThreshold?: number;
-    sortingStrategy?: 'bip69' | 'none' | 'random';
-}
-
-export interface ICoinSelectResult {
-    type: 'final';
-    max?: string;
-    totalSpent: string;
-    fee: string;
-    feePerByte: string;
-    bytes: number;
-    inputs: IUtxo[];
-    outputs: (IFinalOutput | IOutputChange)[];
-    outputsPermutation: number[];
-}
-
-declare function coinSelect(params: ICoinSelectParams): ICoinSelectResult;
 
 export = coinSelect;
