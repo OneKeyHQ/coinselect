@@ -27,7 +27,7 @@ declare namespace coinSelect {
     // Selected inputs and targets retain their metadata. Change has only a value.
     interface SelectedUTXO<I extends UTXO = UTXO, T extends Target = Target> {
         inputs?: I[];
-        outputs?: (T | { value: number; address?: undefined })[];
+        outputs?: ((T & Target) | { value: number; address?: undefined; script?: undefined })[];
         fee: number;
     }
 }

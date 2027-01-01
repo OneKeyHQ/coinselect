@@ -12,6 +12,10 @@ const requiredAddress: string = result.outputs![0].address
 // @ts-expect-error fee rates must be numeric
 coinSelect(inputs, targets, '1')
 
+const scripted = coinSelect(inputs, [{ script: new Uint8Array(1), value: 0 }], 1)
+const script: Uint8Array | undefined = scripted.outputs?.[0].script
+const changeAddress: string | undefined = scripted.outputs?.[0].address
+
 declare const params: witness.ICoinSelectParams
 const outputs: IFinalOutput[] = [
   { type: 'payment', address: 'example', amount: '1000' },
